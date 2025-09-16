@@ -88,35 +88,181 @@ This MCP server provides **complete access to 100% of the Recharge API v2021-11*
 - **Advanced Features**: Pause/resume subscriptions, delivery schedules, customer portal sessions
 - **And much more**: **130+ tools covering every Recharge API endpoint**
 
-## Quick Start
+## 🚀 Quick Start
 
-1. **Install dependencies:**
+### 1. Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/your-username/recharge-mcp-server.git
+cd recharge-mcp-server
+
+# Install dependencies
+npm install
+
+# Copy environment template
+cp .env.example .env
+
+# Edit .env with your Recharge API key
+nano .env
+
+# Start the server
+npm start
+```
+
+### 2. MCP Client Configuration
+
+This server works with any MCP-compatible client. Each client handles the JSON-RPC wrapper differently:
+
+#### Claude Desktop
+
+Add to your Claude Desktop configuration file:
+
+**macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
+**Windows**: `%APPDATA%\Claude\claude_desktop_config.json`
+
+```json
+{
+  "mcpServers": {
+    "recharge": {
+      "command": "node",
+      "args": ["/path/to/recharge-mcp-server/index.js"],
+      "env": {
+        "RECHARGE_API_KEY": "your_recharge_api_key_here"
+      }
+    }
+  }
+}
+```
+
+#### Cursor IDE
+
+1. **Install the server globally or locally**:
    ```bash
-   npm install
+   npm install -g recharge-mcp-server
+   # OR clone and install locally as shown above
    ```
 
-2. **Configure your API key (optional):**
-   ```bash
-   cp .env.example .env
-   # Edit .env and add your RECHARGE_API_KEY
-   ```
-
-3. **Add to your MCP client configuration:**
+2. **Configure in Cursor settings** (`Cmd/Ctrl + ,`):
+   - Go to "Extensions" → "MCP Servers"
+   - Add new server configuration:
    ```json
    {
-     "mcpServers": {
+     "name": "recharge",
+     "command": "node",
+     "args": ["/path/to/recharge-mcp-server/index.js"],
+     "env": {
+       "RECHARGE_API_KEY": "your_recharge_api_key_here"
+     }
+   }
+   ```
+
+3. **Alternative: Use Cursor's MCP extension**:
+   - Install the MCP extension from Cursor's marketplace
+   - Configure the server path in extension settings
+
+#### VSCode with GitHub Copilot
+
+1. **Install MCP extension for VSCode**:
+   ```bash
+   code --install-extension mcp-client-vscode
+   ```
+
+2. **Configure in VSCode settings.json**:
+   ```json
+   {
+     "mcp.servers": {
        "recharge": {
          "command": "node",
          "args": ["/path/to/recharge-mcp-server/index.js"],
          "env": {
-           "RECHARGE_API_KEY": "your_api_key_here"
+           "RECHARGE_API_KEY": "your_recharge_api_key_here"
          }
        }
      }
    }
    ```
 
-4. **Start using the tools in your AI assistant!**
+#### Other MCP Clients
+
+For any MCP-compatible client:
+
+1. **Server Command**: `node /path/to/recharge-mcp-server/index.js`
+2. **Protocol**: stdio (standard input/output)
+3. **Environment Variables**: Set `RECHARGE_API_KEY`
+4. **Transport**: The client handles JSON-RPC wrapping automatically
+
+### 3. Environment Configuration
+
+Create a `.env` file in the project root:
+
+```bash
+# Required: Your Recharge API key
+RECHARGE_API_KEY=your_recharge_api_key_here
+
+# Optional: API configuration
+RECHARGE_API_URL=https://api.rechargeapps.com  # API base URL (default)
+RECHARGE_API_TIMEOUT=30000                     # Request timeout in milliseconds (default: 30000)
+RECHARGE_API_RETRY_ATTEMPTS=3                  # Number of retry attempts for failed requests (default: 3)
+RECHARGE_API_RETRY_DELAY=1000       # Base delay between retries in milliseconds (default: 1000)
+```
+
+### 4. Getting Your Recharge API Key
+
+1. **Log into your Recharge merchant portal**
+2. **Navigate to**: Apps → Custom integrations → Private App
+3. **Create or select a Private App** (this generates Admin API keys)
+4. **Copy the Admin API key** (starts with `sk_live_` for production or `sk_test_` for sandbox)
+5. **Add to your environment** as `RECHARGE_API_KEY`
+
+### 5. Usage Examples
+
+Once configured with your MCP client, you can use natural language to interact with Recharge:
+
+- *"Show me all active subscriptions for customer john@example.com"*
+- *"Create a new monthly subscription for product variant 12345"*
+- *"Skip the next charge for subscription 67890"*
+- *"Get all failed charges from the last week"*
+- *"Update customer 12345's shipping address"*
+- *"Show me subscription analytics for the last 30 days"*
+- *"Apply discount code SAVE20 to subscription 12345"*
+
+### 6. Verification
+
+To verify the server is working correctly:
+
+1. **Test the server directly**:
+   ```bash
+   echo '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' | node index.js
+   ```
+
+2. **Check your MCP client logs** for connection status
+
+3. **Try a simple command** like "List my customers" in your MCP client
+
+### 7. Troubleshooting MCP Client Integration
+
+#### Common Issues:
+
+**Server not found**:
+- Verify the path to `index.js` is correct and absolute
+- Ensure Node.js is in your system PATH
+- Check file permissions on the server directory
+
+**API key issues**:
+- Verify your API key is valid and has Admin permissions
+- Check that environment variables are properly set
+- Test API connectivity: `curl -H "X-Recharge-Access-Token: YOUR_KEY" https://api.rechargeapps.com/customers?limit=1`
+
+**Client-specific issues**:
+- **Cursor**: Restart Cursor after configuration changes
+- **VSCode**: Reload window after installing MCP extension
+- **Claude Desktop**: Restart Claude Desktop after config changes
+
+**JSON-RPC communication**:
+- The server uses stdio transport - clients handle JSON-RPC wrapping
+- Ensure no other processes are interfering with stdin/stdout
+- Check client logs for transport errors
 
 ## Setup
 
@@ -1375,425 +1521,4 @@ NODE_ENV=development npm run dev
 
 ### Common Error Messages
 
-- **"API key is required"**: Set `RECHARGE_API_KEY` environment variable or provide `api_key` parameter
-- **"Recharge API error 401"**: Invalid, expired, or wrong type of API key (ensure you're using an Admin API key from Private App integration)
-- **"Recharge API error 404"**: Resource not found (check IDs and ensure resource exists)
-- **"Recharge API error 422"**: Validation error (check required fields and data formats)
-- **"Recharge API error 429"**: Rate limit exceeded (will auto-retry with exponential backoff)
-- **"Request timeout"**: Increase `RECHARGE_API_TIMEOUT` or check network connectivity
-- **"Missing required fields"**: Check tool documentation for required parameters
-- **"Network request failed"**: Check internet connection and Recharge API status
-
-### API Endpoint Structure
-
-**Important**: The Recharge API v2021-11 uses a flat endpoint structure with query parameter filtering, not nested routes:
-
-✅ **Correct Structure:**
-- `/subscriptions?customer_id=123` - Get customer's subscriptions
-- `/charges?subscription_id=456` - Get subscription's charges
-- `/addresses?customer_id=123` - Get customer's addresses
-- `/line_items?subscription_id=456` - Get subscription's line items
-
-❌ **Incorrect Structure (will cause 404s):**
-- `/customers/123/subscriptions` - Does not exist
-- `/subscriptions/456/charges` - Does not exist
-- `/customers/123/addresses` - Does not exist
-
-This server handles the correct endpoint structure automatically, so you don't need to worry about these implementation details when using the tools.
-
-**Test Environment:**
-```bash
-# Run validation
-npm run validate
-```
-
-**MCP Client Issues:**
-- Ensure your MCP client supports the latest protocol version
-- Check that the server is properly registered in your client configuration
-- Verify that the Node.js path is correct in your configuration
-- Verify that the server process has proper permissions
-- Check firewall settings if running remotely
-
-### Performance Optimization
-
-**For High-Volume Operations:**
-```bash
-# Increase timeout for bulk operations
-export RECHARGE_API_TIMEOUT=120000
-
-# Reduce retry attempts for faster failure detection
-export RECHARGE_API_RETRY_ATTEMPTS=2
-```
-
-### Validation
-
-Test your setup with:
-
-```bash
-npm run validate
-```
-
-## Testing
-
-The Recharge MCP Server includes a comprehensive test suite covering all 130+ tools and business workflows.
-
-### Test Suite Overview
-
-**Complete Coverage:**
-- ✅ **Unit Tests**: Every tool handler with mocked API responses
-- ✅ **Integration Tests**: End-to-end workflows with realistic business scenarios
-- ✅ **Error Handling**: All error conditions (404, 422, 429, timeouts, network failures)
-- ✅ **API Key Handling**: Client-provided vs default API key scenarios
-- ✅ **Business Workflows**: Complete customer onboarding, subscription lifecycle, charge processing
-- ✅ **Dependency Validation**: Proper order of operations for related resources
-
-### Running Tests
-
-**Basic Test Commands:**
-```bash
-# Run all tests
-npm test
-
-# Run with coverage report
-npm run test:coverage
-
-# Run in watch mode (for development)
-npm run test:watch
-```
-
-**Specific Test Suites:**
-```bash
-# Unit tests only (fast, mocked)
-npm run test:unit
-
-# Integration tests only (slower, realistic workflows)
-npm run test:integration
-
-# Test all tools comprehensively
-npm run test:tools
-
-# Full integration workflow tests
-npm run test:integration:full
-```
-
-**CI/CD Commands:**
-```bash
-# Run tests in CI mode (no watch, with coverage)
-npm run test:ci
-
-# Validate code syntax and structure
-npm run validate
-
-# Check for security vulnerabilities
-npm run audit
-```
-
-### Test Structure
-
-**Unit Tests (`tests/unit/`):**
-- **Tool Handlers**: Every tool handler with comprehensive parameter validation
-- **API Client**: HTTP client with retry logic, error handling, timeout management
-- **Response Formatting**: Proper MCP response structure validation
-- **Error Scenarios**: Network failures, API errors, validation failures
-
-**Integration Tests (`tests/integration/`):**
-- **Complete Workflows**: Customer → Address → Subscription → Charge flows
-- **Business Logic**: Realistic dependency chains and order of operations
-- **HTTP Mocking**: Real API simulation using nock for accurate testing
-- **Error Recovery**: Rate limiting, retry logic, timeout handling
-
-### Test Coverage Targets
-
-- **Branches**: 75% minimum
-- **Functions**: 85% minimum  
-- **Lines**: 85% minimum
-- **Statements**: 85% minimum
-
-### GitHub Actions Integration
-
-**Automated Testing:**
-- ✅ **Multi-Node.js versions**: Tests on Node.js 18.x, 20.x, 22.x
-- ✅ **Pull Request validation**: All PRs must pass full test suite
-- ✅ **Release testing**: Comprehensive validation before releases
-- ✅ **Security auditing**: Automated dependency vulnerability scanning
-- ✅ **Coverage reporting**: Integrated with Codecov for coverage tracking
-
-**Test Workflow Triggers:**
-- Push to `main` or `develop` branches
-- All pull requests
-- Release tags (`v*`)
-- Manual workflow dispatch
-
-### Writing New Tests
-
-**For New Tools:**
-```javascript
-test('should handle new tool correctly', async () => {
-  const mockData = { resource: { id: '123', name: 'test' } };
-  mockClient.newMethod.mockResolvedValue(mockData);
-
-  const result = await handlers.handleNewTool({ param: 'value' });
-
-  expect(mockClient.newMethod).toHaveBeenCalledWith('value');
-  expect(result.content[0].text).toContain('"resource"');
-});
-```
-
-**For Business Workflows:**
-```javascript
-test('should handle complete business workflow', async () => {
-  // Step 1: Prerequisites (customer, address)
-  // Step 2: Main action (create subscription)
-  // Step 3: Verification (check relationships)
-  // Step 4: Cleanup (if needed)
-});
-```
-
-### Test Utilities
-
-**Global Test Helpers:**
-```javascript
-// Available in all tests
-global.testUtils.createMockResponse(data)
-global.testUtils.createErrorResponse(message)
-global.testUtils.expectValidResponse(result)
-global.testUtils.expectErrorResponse(result)
-```
-
-### Debugging Tests
-
-**Verbose Output:**
-```bash
-npm test -- --verbose
-```
-
-**Debug Specific Test:**
-```bash
-npm test -- --testNamePattern="customer workflow"
-```
-
-**Coverage Report:**
-```bash
-npm run test:coverage
-# Open coverage/lcov-report/index.html in browser
-```
-
-## API Coverage
-
-This MCP server provides **100% coverage** of the Recharge API v2021-11:
-
-### **Complete Resource Coverage:**
-- ✅ **Customers** (12 tools) - Full CRUD + nested resources + payment sources
-- ✅ **Subscriptions** (29 tools) - Complete lifecycle + line items + notes + schedules
-- ✅ **Products** (2 tools) - Catalog access
-- ✅ **Orders** (8 tools) - Full CRUD + line items + discounts
-- ✅ **Charges** (15 tools) - Complete CRUD + actions + attempts + discounts
-- ✅ **Addresses** (10 tools) - Full CRUD + validation + relationships
-- ✅ **Discounts** (12 tools) - Full CRUD + resource-specific application
-- ✅ **Metafields** (5 tools) - Custom data for all resource types
-- ✅ **Webhooks** (5 tools) - Event notification management
-- ✅ **Payment Methods** (3 tools) - Payment processing
-- ✅ **Checkouts** (5 tools) - One-time purchase processing
-- ✅ **One-time Products** (5 tools) - Non-recurring item management
-- ✅ **Store Credits** (4 tools) - Credit management system
-- ✅ **Plans** (10 tools) - Subscription template management
-- ✅ **Shipping Rates** (5 tools) - Shipping cost management
-- ✅ **Tax Lines** (2 tools) - Tax calculation access
-- ✅ **Bundle Selections** (5 tools) - Product bundle management
-- ✅ **Retention Strategies** (2 tools) - Customer retention tools
-- ✅ **Async Batches** (3 tools) - Bulk operation processing
-- ✅ **Notifications** (2 tools) - Customer communication tracking
-- ✅ **Shop** (2 tools) - Store configuration management
-- ✅ **Collections** (5 tools) - Product organization
-- ✅ **Analytics** (2 tools) - Business intelligence
-- ✅ **Customer Portal** (2 tools) - Self-service capabilities
-- ✅ **Bulk Operations** (3 tools) - Mass management efficiency
-
-### **Advanced Features:**
-- **Nested Resource Relationships** - Access related data efficiently
-- **Line Item Management** - Modify subscription and order contents
-- **Customer Service Tools** - Notes, payment attempts, customer support
-- **Advanced Subscription Features** - Pause/resume, delivery schedules
-- **Bulk Operations** - Efficient large-scale management
-- **Resource-specific Discounts** - Advanced promotion management
-
-### **Total: 130+ Tools covering 95+ API Endpoints**
-
-## Project Structure
-
-The project is organized into logical, focused modules:
-
-```
-recharge-mcp-server/
-├── index.js                    # Main server entry point
-├── package.json                # Project configuration
-├── README.md                   # This documentation
-├── LICENSE                     # MIT license
-├── .env.example               # Environment configuration template
-├── scripts/
-│   └── validate.sh            # Validation script
-└── src/
-    ├── recharge-client.js     # Recharge API client
-    ├── tool-handlers.js       # Tool execution handlers
-    └── tools/                 # Tool schema definitions
-        ├── index.js           # Central tool exports
-        ├── customer-tools.js  # Customer management tools
-        ├── subscription-tools.js # Subscription management tools
-        ├── product-tools.js   # Product catalog tools
-        ├── order-tools.js     # Order management tools
-        ├── charge-tools.js    # Charge management tools
-        ├── address-tools.js   # Address management tools
-        ├── discount-tools.js  # Discount management tools
-        ├── metafield-tools.js # Metafield management tools
-        ├── webhook-tools.js   # Webhook management tools
-        ├── payment-tools.js   # Payment method tools
-        ├── checkout-tools.js  # Checkout processing tools
-        ├── shop-tools.js      # Shop configuration tools
-        ├── collection-tools.js # Collection management tools
-        ├── analytics-tools.js # Analytics and reporting tools
-        ├── portal-tools.js    # Customer portal tools
-        ├── plan-tools.js      # Plan management tools
-        ├── shipping-tools.js  # Shipping rate tools
-        ├── tax-tools.js       # Tax line tools
-        ├── bulk-tools.js      # Bulk operation tools
-        └── advanced-tools.js  # Advanced features (onetimes, credits, etc.)
-```
-
-### **Architecture Benefits:**
-- **Modular Design**: Each file has a single responsibility
-- **Easy Maintenance**: Related functionality is grouped together
-- **Clear Organization**: Logical separation by business domain
-- **Scalable Structure**: Easy to add new features and tools
-
-## API Documentation
-
-This server implements endpoints from the Recharge API v2021-11. For detailed API documentation, visit: https://developer.rechargepayments.com/2021-11
-
-## Contributing
-
-We welcome contributions to improve the Recharge MCP Server! Here's how you can help:
-
-### **Development Setup**
-
-1. **Fork and clone the repository**
-2. **Install dependencies**: `npm install`
-3. **Set up environment**: `cp .env.example .env`
-4. **Validate setup**: `npm run check`
-
-### **Adding New Features**
-
-When adding new Recharge API endpoints:
-
-1. **Add client method** in `src/recharge-client.js`
-2. **Add tool schema** in appropriate `src/tools/*.js` file
-3. **Add handler method** in `src/tool-handlers.js`
-4. **Register tool** in `index.js`
-5. **Update documentation** in README.md
-6. **Test thoroughly** with real API calls
-
-### **Code Standards**
-
-- Use **ES modules** (`import`/`export`)
-- Follow **existing naming conventions** (`recharge_action_resource`)
-- Add **comprehensive error handling**
-- Include **JSDoc documentation**
-- Keep files **under 300 lines** when possible
-- Use **descriptive variable names**
-
-### **Testing**
-
-- Run `npm run validate` to check syntax
-- Test with real Recharge API keys when possible
-- Verify all required parameters are validated
-- Test error handling scenarios
-
-## Security
-
-### **API Key Security**
-
-**Critical Security Practices:**
-
-- **Never commit API keys** to version control
-- **Use environment variables** for API key storage
-- **Rotate API keys regularly** (recommended: every 90 days)
-- **Monitor API key usage** and set up alerts for unusual activity
-- **Use the principle of least privilege** - only grant necessary permissions
-
-### **Network Security**
-
-- **All API communications use HTTPS** (enforced by default)
-- **Secure your local environment** where the MCP server runs
-- **Monitor network traffic** for unusual patterns
-
-### **Access Control**
-
-- **Limit MCP client access** to authorized users only
-- **Implement proper authentication** in your MCP client setup
-- **Audit access logs** regularly
-
-### **Data Protection**
-
-- **Encrypt sensitive data** at rest and in transit
-- **Implement proper data retention policies**
-- **Follow GDPR/CCPA requirements** if applicable
-- **No API keys are logged or persisted** by the server
-
-### **Reporting Security Issues**
-
-If you discover a security vulnerability:
-
-1. **Do NOT create a public GitHub issue**
-2. **Contact the maintainers directly** via private communication
-3. **Provide clear description** of the vulnerability
-4. **Include steps to reproduce** if possible
-
-We take security seriously and will respond promptly to legitimate security concerns.
-
-## Changelog
-
-### **Version 1.1.0** - Current Release
-
-#### **Added**
-- **Complete API Coverage**: 130+ tools covering 100% of Recharge API v2021-11
-- **Modular Tool Organization**: Reorganized tools into 15 logical, focused files
-- **Nested Resource Relationships**: Customer addresses, subscriptions, orders, charges
-- **Subscription Line Item Management**: Add, update, remove items from subscriptions
-- **Subscription Notes System**: Customer service note management
-- **Customer Payment Source Management**: Full CRUD for payment methods
-- **Advanced Subscription Features**: Delivery schedules, pause/resume functionality
-- **Charge Attempt Tracking**: View payment attempt history
-- **Collection Management**: Create, update, delete product collections
-- **Shop Configuration Updates**: Modify shop settings
-- **Bulk Operations**: Mass subscription updates and charge management
-- **Plan Management**: Complete plan and subscription plan management tools
-- **Shipping Rate Management**: Full CRUD for shipping rates
-- **Tax Line Access**: View tax calculation details
-- **Resource-Specific Discounts**: Advanced discount application system
-
-#### **Enhanced**
-- **Error Handling**: Exponential backoff retry logic
-- **Input Validation**: Comprehensive parameter validation
-- **Documentation**: Complete usage examples and troubleshooting
-- **Security**: Enhanced API key handling and validation
-- **Project Structure**: Clean, modular organization across 15 focused files
-
-#### **Technical Improvements**
-- **Modular Architecture**: Clean separation of concerns across multiple files
-- **Comprehensive JSDoc**: Full code documentation
-- **Robust Error Handling**: Graceful handling of API errors and network issues
-- **Flexible Configuration**: Environment-based and per-request API key support
-- **Complete Handler Coverage**: All 130+ tools have full implementation chains
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🤝 Support
-
-- **Issues**: [GitHub Issues](https://github.com/your-username/recharge-mcp-server/issues)
-- **Documentation**: Comprehensive README and inline code documentation
-- **Test Examples**: Production-ready test suite with real workflow examples
-- **Community**: Contributions and feedback welcome
-- **Validation**: Built-in validation scripts and comprehensive error handling
-
----
+- **"API key is required"**: Set
