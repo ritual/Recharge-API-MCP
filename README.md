@@ -126,10 +126,7 @@ Add to your Claude Desktop configuration file:
   "mcpServers": {
     "recharge": {
       "command": "node",
-      "args": ["/path/to/recharge-mcp-server/index.js"],
-      "env": {
-        "RECHARGE_API_KEY": "your_recharge_api_key_here"
-      }
+      "args": ["/path/to/recharge-mcp-server/index.js"]
     }
   }
 }
@@ -150,10 +147,7 @@ Add to your Claude Desktop configuration file:
    {
      "name": "recharge",
      "command": "node",
-     "args": ["/path/to/recharge-mcp-server/index.js"],
-     "env": {
-       "RECHARGE_API_KEY": "your_recharge_api_key_here"
-     }
+     "args": ["/path/to/recharge-mcp-server/index.js"]
    }
    ```
 
@@ -174,10 +168,7 @@ Add to your Claude Desktop configuration file:
      "mcp.servers": {
        "recharge": {
          "command": "node",
-         "args": ["/path/to/recharge-mcp-server/index.js"],
-         "env": {
-           "RECHARGE_API_KEY": "your_recharge_api_key_here"
-         }
+         "args": ["/path/to/recharge-mcp-server/index.js"]
        }
      }
    }
@@ -189,10 +180,14 @@ For any MCP-compatible client:
 
 1. **Server Command**: `node /path/to/recharge-mcp-server/index.js`
 2. **Protocol**: stdio (standard input/output)
-3. **Environment Variables**: Set `RECHARGE_API_KEY`
+3. **Environment Variables**: Configure via `.env` file in project directory
 4. **Transport**: The client handles JSON-RPC wrapping automatically
 
-### 3. Environment Configuration
+### 3. API Key Configuration
+
+The server supports flexible API key configuration:
+
+#### Method 1: Environment File (Recommended)
 
 Create a `.env` file in the project root:
 
@@ -205,6 +200,38 @@ RECHARGE_API_URL=https://api.rechargeapps.com  # API base URL (default)
 RECHARGE_API_TIMEOUT=30000                     # Request timeout in milliseconds (default: 30000)
 RECHARGE_API_RETRY_ATTEMPTS=3                  # Number of retry attempts for failed requests (default: 3)
 RECHARGE_API_RETRY_DELAY=1000       # Base delay between retries in milliseconds (default: 1000)
+```
+
+#### Method 2: Client Environment Variables (Alternative)
+
+Some MCP clients support setting environment variables directly in their configuration:
+
+```json
+{
+  "mcpServers": {
+    "recharge": {
+      "command": "node",
+      "args": ["/path/to/recharge-mcp-server/index.js"],
+      "env": {
+        "RECHARGE_API_KEY": "your_recharge_api_key_here"
+      }
+    }
+  }
+}
+```
+
+#### Method 3: Per-Request API Keys (Multi-tenant)
+
+For advanced use cases, clients can provide API keys with each request:
+
+```json
+{
+  "tool": "recharge_get_customers",
+  "arguments": {
+    "api_key": "sk_live_your_admin_api_key_here",
+    "limit": 10
+  }
+}
 ```
 
 ### 4. Getting Your Recharge API Key
