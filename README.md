@@ -155,6 +155,17 @@ Add to your Claude Desktop configuration file:
    - Install the MCP extension from Cursor's marketplace
    - Configure the server path in extension settings
 
+**Preventing JSON-RPC Double-Wrapping in Cursor:**
+If you experience communication issues, try these configuration options:
+```json
+{
+  "name": "recharge",
+  "command": "node",
+  "args": ["/path/to/recharge-mcp-server/index.js"],
+  "jsonrpc": false,
+  "transport": "stdio"
+}
+```
 #### VSCode with GitHub Copilot
 
 1. **Install MCP extension for VSCode**:
@@ -174,6 +185,20 @@ Add to your Claude Desktop configuration file:
    }
    ```
 
+**Preventing JSON-RPC Double-Wrapping in VSCode:**
+If you encounter protocol issues, add these settings:
+```json
+{
+  "mcp.servers": {
+    "recharge": {
+      "command": "node",
+      "args": ["/path/to/recharge-mcp-server/index.js"],
+      "protocol": "stdio",
+      "wrapJsonRpc": false
+    }
+  }
+}
+```
 #### Other MCP Clients
 
 For any MCP-compatible client:
@@ -183,6 +208,59 @@ For any MCP-compatible client:
 3. **Environment Variables**: Configure via `.env` file in project directory
 4. **Transport**: The client handles JSON-RPC wrapping automatically
 
+**Generic Double-Wrapping Prevention:**
+- Look for configuration options like `jsonrpc: false`, `wrapJsonRpc: false`, or `transport: "stdio"`
+- Some clients may require `protocol: "raw"` or similar settings
+- Test with direct server communication if issues persist
+
+#### JSON-RPC Double-Wrapping Prevention
+
+Some MCP clients may inadvertently double-wrap JSON-RPC messages. Here's how to detect and prevent this:
+
+**Detection Signs:**
+- Error messages about malformed JSON-RPC
+- Timeouts during tool execution
+- Nested JSON-RPC structures in logs
+- "Method not found" errors for valid tools
+
+**Prevention Methods:**
+
+1. **Test Direct Communication:**
+   ```bash
+   echo '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' | node index.js
+   ```
+   This should return a list of available tools without errors.
+
+2. **Client Configuration Flags:**
+   - Add `"jsonrpc": false` to disable automatic wrapping
+   - Use `"transport": "stdio"` for direct communication
+   - Try `"protocol": "raw"` if available
+   - Set `"wrapJsonRpc": false` in client settings
+
+3. **Debug Client Communication:**
+   ```bash
+   # Monitor raw communication (Linux/macOS)
+   strace -e trace=read,write -s 1000 node index.js
+   
+   # Validate JSON structure
+   echo '{"test": "message"}' | jq '.'
+   ```
+
+4. **Alternative Transports:**
+   If stdio causes issues, some clients support HTTP or WebSocket transports:
+   ```json
+   {
+     "transport": "http",
+     "url": "http://localhost:3000/mcp"
+   }
+   ```
+
+**Verification Steps:**
+1. Test direct server communication (command above)
+2. Check client logs for JSON-RPC structure
+3. Verify tool list retrieval works
+4. Test a simple tool execution
+5. Monitor for timeout or parsing errors
 ### 3. API Key Configuration
 
 The server supports flexible API key configuration:
@@ -390,69 +468,6 @@ Add to your Claude Desktop configuration file (`~/Library/Application Support/Cl
   "mcpServers": {
     "recharge": {
       "command": "node", 
-      "args": ["/path/to/recharge-mcp-server/index.js"],
-      "env": {
-        "RECHARGE_API_KEY": "sk_live_your_admin_api_key_here"
-      }
-    }
-  }
-}
-```
-
-### Continue IDE Configuration
-
-Add to your Continue configuration:
-
-```json
-{
-  "mcpServers": {
-    "recharge": {
-      "command": "node",
-      "args": ["/path/to/recharge-mcp-server/index.js"]
-    }
-  }
-}
-```
-
-### Cursor IDE Configuration
-
-Add to your Cursor settings or create a `.cursor/settings.json` file in your project root:
-
-```json
-{
-  "mcpServers": {
-    "recharge": {
-      "command": "node",
-      "args": ["/absolute/path/to/recharge-mcp-server/index.js"],
-      "env": {
-        "RECHARGE_API_KEY": "your_api_key_here"
-      }
-    }
-  }
-}
-```
-
-### VSCode with GitHub Copilot Configuration
-
-Add to your VSCode `settings.json` or workspace `.vscode/settings.json`:
-
-```json
-{
-  "github.copilot.mcpServers": {
-    "recharge": {
-      "command": "node",
-      "args": ["/absolute/path/to/recharge-mcp-server/index.js"],
-      "env": {
-        "RECHARGE_API_KEY": "your_api_key_here"
-      }
-    }
-  }
-}
-```
-
-### Other MCP Clients
-
-For other MCP-compatible clients, configure them to run this server as a local process using the Node.js command with the path to `index.js`.
 
 ## ✨ Features
 
