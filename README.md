@@ -293,10 +293,6 @@ To verify the server is working correctly:
    ```
    ```
    
-   Edit `.env` and add your Recharge API credentials (optional if clients provide their own keys):
-   ```
-   RECHARGE_API_KEY=your_default_recharge_api_key_here
-   RECHARGE_API_URL=https://api.rechargeapps.com
    RECHARGE_API_TIMEOUT=30000
    RECHARGE_API_RETRY_ATTEMPTS=3
    RECHARGE_API_RETRY_DELAY=1000
