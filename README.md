@@ -290,17 +290,7 @@ To verify the server is working correctly:
 - The server uses stdio transport - clients handle JSON-RPC wrapping
 - Ensure no other processes are interfering with stdin/stdout
 - Check client logs for transport errors
-
-## Setup
-
-1. **Install dependencies:**
-   ```bash
-   npm install
    ```
-
-2. **Configure environment:**
-   ```bash
-   cp .env.example .env
    ```
    
    Edit `.env` and add your Recharge API credentials (optional if clients provide their own keys):
