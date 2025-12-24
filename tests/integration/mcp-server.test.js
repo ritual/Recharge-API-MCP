@@ -30,7 +30,7 @@ describe('RechargeServer Integration', () => {
       expect(Server).toHaveBeenCalledWith(
         {
           name: 'recharge-mcp-server',
-          version: '1.1.0'
+          version: '1.1.1'
         },
         {
           capabilities: {

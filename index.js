@@ -6,7 +6,7 @@
  * A comprehensive Model Context Protocol (MCP) server for the Recharge API v2021-11.
  * Provides 130+ tools for managing subscriptions, customers, orders, charges, and more.
  * 
- * @version 1.1.0
+ * @version 1.1.1
  * @author Recharge MCP Server Team
  * @license MIT
  */
@@ -32,7 +32,7 @@ class RechargeServer {
     this.server = new Server(
       {
         name: 'recharge-mcp-server',
-        version: '1.1.0',
+        version: '1.1.1',
       },
       {
         capabilities: {
@@ -666,7 +666,7 @@ class RechargeServer {
   async run() {
     const transport = new StdioServerTransport();
     await this.server.connect(transport);
-    console.error(`Recharge MCP Server v1.1.0 running on stdio (Node.js ${process.version})`);
+    console.error(`Recharge MCP Server v1.1.1 running on stdio (Node.js ${process.version})`);
   }
 }
 

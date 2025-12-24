@@ -49,7 +49,7 @@ export class RechargeClient {
       'Content-Type': 'application/json',
       'Accept': 'application/json',
       'X-Recharge-Version': '2021-11',
-      'User-Agent': 'recharge-mcp-server/1.1.0',
+      'User-Agent': 'recharge-mcp-server/1.1.1',
       ...options.headers
     };
 
