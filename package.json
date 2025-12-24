@@ -1,6 +1,6 @@
 {
   "name": "recharge-mcp-server",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Model Context Protocol (MCP) server for Recharge API v2021-11 - enables AI assistants to manage subscriptions, customers, orders, and charges",
   "main": "index.js",
   "type": "module",
