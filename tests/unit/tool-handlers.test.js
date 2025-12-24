@@ -1,7 +1,7 @@
+import { jest, describe, beforeEach, afterEach, test, expect } from '@jest/globals';
 import { RechargeToolHandlers } from '../../src/tool-handlers.js';
 import { RechargeClient } from '../../src/recharge-client.js';
 
-// Mock the RechargeClient
 jest.mock('../../src/recharge-client.js');
 
 describe('RechargeToolHandlers', () => {

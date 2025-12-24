@@ -73,7 +73,6 @@
 +  "src/tools/webhook-tools.js"
 +  "src/tools/payment-tools.js"
 +  "src/tools/checkout-tools.js"
-+  "src/tools/misc-tools.js"
 +  "src/tools/advanced-tools.js"
 +)
 +

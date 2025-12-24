@@ -1,6 +1,6 @@
-const nock = require('nock');
-import { RechargeClient } from '../../src/recharge-client.js';
+import { describe, beforeEach, afterEach, test, expect } from '@jest/globals';
 import nock from 'nock';
+import { RechargeClient } from '../../src/recharge-client.js';
 
 describe('RechargeClient', () => {
   let client;

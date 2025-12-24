@@ -1007,12 +1007,6 @@ export class RechargeClient {
     });
   }
 
-  // Order discount methods
-  async getOrderDiscounts(orderId, params = {}) {
-    const searchParams = this.buildQueryParams(params);
-    return this.request(`/orders/${orderId}/discounts?${searchParams}`);
-  }
-
   // Subscription discount methods
   async getSubscriptionDiscounts(subscriptionId, params = {}) {
     const searchParams = this.buildQueryParams(params);
@@ -1028,92 +1022,6 @@ export class RechargeClient {
 
   async removeSubscriptionDiscount(subscriptionId, discountId) {
     return this.request(`/discount_applications/${discountId}`, {
-      method: 'DELETE'
-    });
-  }
-
-  // Analytics methods - corrected endpoints
-  async getSubscriptionAnalytics(params = {}) {
-    const searchParams = this.buildQueryParams(params);
-    return this.request(`/analytics/subscriptions?${searchParams}`);
-  }
-
-  async getCustomerAnalytics(params = {}) {
-    const searchParams = this.buildQueryParams(params);
-    return this.request(`/analytics/customers?${searchParams}`);
-  }
-
-  // Charge attempts - corrected endpoint
-  async getChargeAttempts(chargeId, params = {}) {
-    const searchParams = this.buildQueryParams(params);
-    return this.request(`/charge_attempts?charge_id=${chargeId}&${searchParams}`);
-  }
-
-  // Line items - corrected to use proper endpoints
-  async getSubscriptionLineItems(subscriptionId, params = {}) {
-    const searchParams = this.buildQueryParams(params);
-    return this.request(`/line_items?subscription_id=${subscriptionId}&${searchParams}`);
-  }
-
-  async createSubscriptionLineItem(subscriptionId, lineItemData) {
-    return this.request('/line_items', {
-      method: 'POST',
-      body: JSON.stringify({ ...lineItemData, subscription_id: subscriptionId })
-    });
-  }
-
-  async updateSubscriptionLineItem(subscriptionId, lineItemId, lineItemData) {
-    return this.request(`/line_items/${lineItemId}`, {
-      method: 'PUT',
-      body: JSON.stringify(lineItemData)
-    });
-  }
-
-  async deleteSubscriptionLineItem(subscriptionId, lineItemId) {
-    return this.request(`/line_items/${lineItemId}`, {
-      method: 'DELETE'
-    });
-  }
-
-  async getOrderLineItems(orderId, params = {}) {
-    const searchParams = this.buildQueryParams(params);
-    return this.request(`/line_items?order_id=${orderId}&${searchParams}`);
-  }
-
-  async getChargeLineItems(chargeId, params = {}) {
-    const searchParams = this.buildQueryParams(params);
-    return this.request(`/line_items?charge_id=${chargeId}&${searchParams}`);
-  }
-
-  async updateChargeLineItem(chargeId, lineItemId, lineItemData) {
-    return this.request(`/line_items/${lineItemId}`, {
-      method: 'PUT',
-      body: JSON.stringify(lineItemData)
-    });
-  }
-
-  // Subscription notes - corrected endpoints
-  async getSubscriptionNotes(subscriptionId, params = {}) {
-    const searchParams = this.buildQueryParams(params);
-    return this.request(`/notes?subscription_id=${subscriptionId}&${searchParams}`);
-  }
-
-  async createSubscriptionNote(subscriptionId, noteData) {
-    return this.request('/notes', {
-      method: 'POST',
-      body: JSON.stringify({ ...noteData, subscription_id: subscriptionId })
-    });
-  }
-
-  async updateSubscriptionNote(subscriptionId, noteId, noteData) {
-    return this.request(`/notes/${noteId}`, {
-      method: 'PUT',
-      body: JSON.stringify(noteData)
-    });
-  }
-
-  async deleteSubscriptionNote(subscriptionId, noteId) {
-    return this.request(`/notes/${noteId}`, {
       method: 'DELETE'
     });
   }

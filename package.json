@@ -7,18 +7,17 @@
   "scripts": {
     "start": "node index.js",
     "dev": "node --watch index.js",
-    "test": "npx jest",
-    "test:unit": "npx jest --testPathPattern=tests/unit",
-    "test:integration": "npx jest --testPathPattern=tests/integration",
-    "test:watch": "npx jest --watch",
-    "test:coverage": "npx jest --coverage",
-    "test:ci": "npx jest --ci --coverage --watchAll=false",
+    "test": "NODE_OPTIONS='--experimental-vm-modules' npx jest",
+    "test:unit": "NODE_OPTIONS='--experimental-vm-modules' npx jest --testPathPattern=tests/unit",
+    "test:integration": "NODE_OPTIONS='--experimental-vm-modules' npx jest --testPathPattern=tests/integration",
+    "test:watch": "NODE_OPTIONS='--experimental-vm-modules' npx jest --watch",
+    "test:coverage": "NODE_OPTIONS='--experimental-vm-modules' npx jest --coverage",
+    "test:ci": "NODE_OPTIONS='--experimental-vm-modules' npx jest --ci --coverage --watchAll=false",
     "validate": "node -c index.js && node -c src/recharge-client.js && node -c src/tool-handlers.js && node -c src/tools/index.js",
-    "lint": "echo \"✅ Linting placeholder - consider adding ESLint for production use\"", 
-    "check": "npm run validate && echo \"✅ All validations passed\"",
+    "check": "npm run validate && echo \"All validations passed\"",
     "audit": "npm audit --audit-level=moderate",
-    "test:tools": "npx jest --testPathPattern=tests/unit/all-tools.test.js",
-    "test:integration:full": "npx jest --testPathPattern=tests/integration/all-tools.test.js"
+    "test:tools": "NODE_OPTIONS='--experimental-vm-modules' npx jest --testPathPattern=tests/unit/all-tools.test.js",
+    "test:integration:full": "NODE_OPTIONS='--experimental-vm-modules' npx jest --testPathPattern=tests/integration/all-tools.test.js"
   },
   "keywords": [
     "mcp", 
@@ -35,14 +34,6 @@
   ],
   "author": "",
   "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/your-username/recharge-mcp-server.git"
-  },
-  "bugs": {
-    "url": "https://github.com/your-username/recharge-mcp-server/issues"
-  },
-  "homepage": "https://github.com/your-username/recharge-mcp-server#readme",
   "dependencies": {
     "@modelcontextprotocol/sdk": "latest",
     "dotenv": "latest"
@@ -71,9 +62,5 @@
     "README.md",
     "LICENSE",
     ".env.example"
-  ],
-  "funding": {
-    "type": "github",
-    "url": "https://github.com/sponsors/your-username"
-  }
+  ]
 }

@@ -1,14 +1,11 @@
 module.exports = {
   testEnvironment: 'node',
-  extensionsToTreatAsEsm: ['.js'],
   moduleNameMapper: {
     '^(\\.{1,2}/.*)\\.js$': '$1'
   },
-  transform: {
-    '^.+\\.js$': 'babel-jest'
-  },
+  transform: {},
   transformIgnorePatterns: [
-    'node_modules/(?!(@modelcontextprotocol|.*\\.mjs$))'
+    'node_modules/(?!(@modelcontextprotocol))'
   ],
   collectCoverageFrom: [
     'src/**/*.js',

@@ -1,7 +1,7 @@
+import { jest, describe, beforeEach, afterEach, test, expect } from '@jest/globals';
 import { RechargeServer } from '../../index.js';
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 
-// Mock the MCP SDK
 jest.mock('@modelcontextprotocol/sdk/server/index.js');
 jest.mock('@modelcontextprotocol/sdk/server/stdio.js');
 
