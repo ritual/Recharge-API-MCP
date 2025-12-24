@@ -146,35 +146,18 @@ For multi-tenant setups, provide the API key with each request:
 
 ## Available Tools
 
-The server provides **147 tools** organized into the following categories:
+The server provides **147 tools** covering the complete Recharge API. For detailed documentation of every tool including parameters and usage, see **[TOOLS.md](TOOLS.md)**.
 
 | Category | Tools | Description |
 |----------|-------|-------------|
-| Customer Management | 12 | Create, update, retrieve customers and their nested resources |
-| Subscription Management | 27 | Full lifecycle management including pause, resume, swap, skip |
-| Charge Management | 16 | Process, skip, refund, delay charges with line item support |
-| Order Management | 7 | View, update, clone orders with line items and discounts |
-| Address Management | 8 | CRUD operations with validation and nested resources |
-| Discount Management | 12 | Create discounts and apply to subscriptions, orders, charges |
-| Product Management | 2 | Retrieve products with filtering |
-| Collection Management | 5 | Organize products into collections |
-| Payment Methods | 3 | Manage customer payment methods |
-| Checkout Management | 5 | Create and process checkouts |
-| One-time Products | 5 | Manage non-recurring product deliveries |
-| Store Credits | 4 | Issue and manage customer store credits |
-| Metafields | 5 | Store custom data on resources |
-| Webhooks | 5 | Configure webhook notifications |
-| Analytics | 2 | Subscription and customer analytics |
-| Customer Portal | 2 | Create customer self-service sessions |
-| Plans | 10 | Manage subscription plans |
-| Shipping Rates | 5 | Configure shipping costs |
-| Tax Lines | 2 | Access tax calculation details |
-| Bundle Selections | 5 | Manage product bundles |
-| Retention Strategies | 2 | Access retention configurations |
-| Async Batches | 3 | Handle bulk operations |
-| Notifications | 2 | Access notification history |
-| Bulk Operations | 3 | Mass update subscriptions and charges |
-| Shop | 2 | Get and update shop settings |
+| Customer Management | 13 | Full customer lifecycle with nested resources |
+| Subscription Management | 32 | Pause, resume, swap, skip, line items, notes |
+| Charge Management | 13 | Process, skip, refund, delay, line items |
+| Order Management | 6 | View, update, clone orders |
+| Address Management | 8 | CRUD with validation |
+| Discount Management | 12 | Create and apply discounts |
+| Advanced Tools | 23 | One-times, store credits, bundles, batches |
+| Other Categories | 40 | Products, webhooks, plans, shipping, etc. |
 
 ## Usage Examples
 
